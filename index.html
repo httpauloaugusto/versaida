@@ -34,7 +34,11 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--carimbo);outlin
 output{display:block;font:700 88px/1 "Barlow Condensed",sans-serif;color:var(--carimbo);font-variant-numeric:tabular-nums}
 .saida p{margin:4px 0}
 #aviso{color:var(--carimbo);font-weight:600}
-article{width:100%;max-width:400px}h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:24px 0 8px}h3{font-size:17px;margin:16px 0 4px}article p{margin:0 0 8px}article a{color:inherit}table{width:100%;border-collapse:collapse;text-align:center}td,th{border-bottom:1px solid var(--linha);padding:6px}
+article{width:100%;max-width:400px;margin-top:48px}h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:24px 0 8px}h3{font-size:17px;margin:16px 0 4px}article p{margin:0 0 8px}article a{color:inherit}table{width:100%;border-collapse:collapse;text-align:center}td,th{border-bottom:1px solid var(--linha);padding:6px}
+.saida{position:relative}
+.saida::before{content:"🚗";position:absolute;top:-20px;left:0;font-size:26px;line-height:1;transform:scaleX(-1);opacity:0;animation:rodar 9s linear 1s infinite}
+@keyframes rodar{0%{left:0;opacity:0}8%{opacity:1}57%{opacity:1}65%,100%{left:calc(100% - 30px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.saida::before{animation:none;opacity:1}}
 </style>
 </head>
 <body>
