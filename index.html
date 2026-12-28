@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de horário de saída (42h, escala 5x2)</title>
+<meta name="description" content="Calcule grátis que horas sair do trabalho: informe entrada, almoço e hora extra. Já com a jornada de 8h24 das 42h semanais na escala 5x2.">
+<link rel="canonical" href="https://httpauloaugusto.github.io/versaida/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Calculadora de horário de saída (42h, escala 5x2)">
+<meta property="og:description" content="Calcule grátis que horas sair do trabalho: informe entrada, almoço e hora extra. Já com a jornada de 8h24 das 42h semanais na escala 5x2.">
+<meta property="og:url" content="https://httpauloaugusto.github.io/versaida/">
+<meta property="og:image" content="https://httpauloaugusto.github.io/versaida/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Hora de sair", "url": "https://httpauloaugusto.github.io/versaida/", "description": "Calcule grátis que horas sair do trabalho: informe entrada, almoço e hora extra. Já com a jornada de 8h24 das 42h semanais na escala 5x2.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "dateModified": "2026-12-28", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Paulo Augusto", "url": "https://httpauloaugusto.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que horas saio se entrar às 8h?", "acceptedAnswer": {"@type": "Answer", "text": "Com jornada de 8h24 e 1h de almoço, a saída é às 17:24. Com 8h de jornada, às 17:00."}}, {"@type": "Question", "name": "Como calcular o horário de saída?", "acceptedAnswer": {"@type": "Answer", "text": "Some ao horário de entrada a jornada do dia, o intervalo e as horas extras. Exemplo: 08:00 + 8h24 + 1h = 17:24."}}, {"@type": "Question", "name": "Por que a jornada é de 8h24?", "acceptedAnswer": {"@type": "Answer", "text": "São as 42 horas semanais divididas em 5 dias. Na transição, até 15/12/2027, os 24 minutos acima de 8h não contam como hora extra quando não há acordo coletivo."}}, {"@type": "Question", "name": "Quando a jornada passou para 42 horas?", "acceptedAnswer": {"@type": "Answer", "text": "Em 16 de dezembro de 2026, pela Emenda Constitucional 141. A partir de dezembro de 2027, o limite cai para 40 horas."}}, {"@type": "Question", "name": "Quantas horas extras posso fazer por dia?", "acceptedAnswer": {"@type": "Answer", "text": "A regra geral da CLT é de até 2 horas por dia, salvo exceções."}}]}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#dfe6ea;--cartao:#fbfcfc;--tinta:#14283a;--linha:#b7c5ce;--carimbo:#b3261e}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#0f1c28;--cartao:#192b3b;--tinta:#eaf1f5;--linha:#3b5264;--carimbo:#ff8a7d}}
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;align-items:center;padding:16px;background:var(--fundo);color:var(--tinta);font:400 17px/1.4 Barlow,system-ui,sans-serif}
+main{width:100%;max-width:400px;background:var(--cartao);border-top:10px solid var(--tinta);padding:24px;border-radius:0 0 6px 6px}
+h1{margin:0 0 16px;font:700 34px/1 "Barlow Condensed",sans-serif}
+label{display:block;margin-top:14px;font-weight:600}
+input,select{width:100%;margin-top:4px;padding:10px;font:inherit;color:inherit;background:transparent;border:1px solid var(--linha);border-radius:4px}
+select option{background:var(--cartao)}
+input:focus-visible,select:focus-visible{outline:3px solid var(--carimbo);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:center}
+.check input{width:20px;height:20px;margin:0;accent-color:var(--carimbo)}
+.dupla{display:flex;gap:12px}.dupla label{flex:1}
+[hidden]{display:none!important}
+.saida{margin-top:24px;padding-top:16px;border-top:2px dashed var(--linha);text-align:center}
+output{display:block;font:700 88px/1 "Barlow Condensed",sans-serif;color:var(--carimbo);font-variant-numeric:tabular-nums}
+.saida p{margin:4px 0}
+#aviso{color:var(--carimbo);font-weight:600}
+article{width:100%;max-width:400px}h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:24px 0 8px}h3{font-size:17px;margin:16px 0 4px}article p{margin:0 0 8px}article a{color:inherit}table{width:100%;border-collapse:collapse;text-align:center}td,th{border-bottom:1px solid var(--linha);padding:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Calculadora de horário de saída</h1>
+
+  <label>Entrei às
+    <input type="time" id="entrada">
+  </label>
+
+  <label>Jornada do dia
+    <select id="jornada">
+      <option value="504">8h24 (42h em 5 dias)</option>
+      <option value="480">8h (40h em 5 dias)</option>
+      <option value="outra">Outra</option>
+    </select>
+  </label>
+  <label id="campoOutra" hidden>Sua jornada
+    <input type="time" id="outra" value="06:00">
+  </label>
+
+  <label>Intervalo de almoço (minutos)
+    <input type="number" id="intervalo" min="0" step="5" value="60" inputmode="numeric">
+  </label>
+
+  <label class="check"><input type="checkbox" id="temExtra"> Vou fazer hora extra</label>
+  <div class="dupla" id="campoExtra" hidden>
+    <label>Horas <input type="number" id="extraH" min="0" max="12" value="1" inputmode="numeric"></label>
+    <label>Minutos <input type="number" id="extraM" min="0" max="59" value="0" inputmode="numeric"></label>
+  </div>
+
+  <div class="saida" aria-live="polite">
+    <p>Seu horário de saída</p>
+    <output id="resultado">--:--</output>
+    <p id="detalhe">Informe o horário de entrada.</p>
+    <p id="aviso"></p>
+  </div>
+</main>
+<article>
+<h2>Que horas devo sair do trabalho?</h2>
+<p>Some à entrada a jornada, o intervalo e a hora extra. Na escala 5x2 com 42h semanais, quem entra às 08:00 e faz 1h de almoço sai às <strong>17:24</strong>.</p>
+<table><tr><th>Entrada</th><th>Saída (8h24)</th><th>Saída (8h)</th></tr>
+<tr><td>07:00</td><td>16:24</td><td>16:00</td></tr><tr><td>08:00</td><td>17:24</td><td>17:00</td></tr><tr><td>09:00</td><td>18:24</td><td>18:00</td></tr></table>
+<p>Valores com 1h de intervalo e sem hora extra.</p>
+<h2>Perguntas frequentes</h2>
+<h3>Como calcular o horário de saída?</h3><p>Some ao horário de entrada a jornada do dia, o intervalo e as horas extras. Exemplo: 08:00 + 8h24 + 1h = 17:24.</p>
+<h3>Por que a jornada é de 8h24?</h3><p>São as 42 horas semanais divididas em 5 dias. Na transição, até 15/12/2027, os 24 minutos acima de 8h não contam como hora extra quando não há acordo coletivo.</p>
+<h3>Quando a jornada passou para 42 horas?</h3><p>Em 16 de dezembro de 2026, pela Emenda Constitucional 141. A partir de dezembro de 2027, o limite cai para 40 horas.</p>
+<h3>Quantas horas extras posso fazer por dia?</h3><p>A regra geral da CLT é de até 2 horas por dia, salvo exceções.</p>
+<p>Fontes: <a href="https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/saiba-quando-comeca-valer-o-fim-da-escala-6-por-1">Agência Brasil</a> e <a href="https://www.otempo.com.br/politica/governo/2026/12/16/comeca-a-valer-escala-de-trabalho-5x2-que-substitui-a-6x1-veja-regras">O Tempo</a>. Convenções coletivas podem mudar as regras.</p>
+<p>Criado por <a href="https://httpauloaugusto.github.io/">Paulo Augusto</a>. Atualizado em <time datetime="2026-12-28">28/12/2026</time>.</p>
+</article>
+<script>
+const $ = id => document.getElementById(id);
+const minutos = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+const relogio = t => String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+const numero = id => Math.max(0, Math.floor(Number($(id).value) || 0));
+const campos = ['jornada', 'outra', 'intervalo'];
+
+try { campos.forEach(id => { const v = localStorage.getItem('saida-' + id); if (v !== null) $(id).value = v; }); } catch (e) {}
+
+function calcular() {
+  $('campoOutra').hidden = $('jornada').value !== 'outra';
+  $('campoExtra').hidden = !$('temExtra').checked;
+  try { campos.forEach(id => localStorage.setItem('saida-' + id, $(id).value)); } catch (e) {}
+
+  const jornada = $('jornada').value === 'outra'
+    ? ($('outra').value ? minutos($('outra').value) : 0)
+    : Number($('jornada').value);
+
+  if (!$('entrada').value || !jornada) {
+    $('resultado').textContent = '--:--';
+    $('detalhe').textContent = !jornada ? 'Informe a sua jornada.' : 'Informe o horário de entrada.';
+    $('aviso').textContent = '';
+    return;
+  }
+
+  const intervalo = numero('intervalo');
+  const extra = $('temExtra').checked ? numero('extraH') * 60 + numero('extraM') : 0;
+  const entrada = minutos($('entrada').value);
+  const saida = entrada + jornada + intervalo + extra;
+
+  $('resultado').textContent = relogio(saida);
+  let texto = saida >= 1440 ? 'No dia seguinte. ' : '';
+  if (extra) texto += 'Sem a hora extra, seria às ' + relogio(saida - extra) + '.';
+  $('detalhe').textContent = texto;
+
+  const avisos = [];
+  if (extra > 120) avisos.push('A CLT limita a hora extra a 2h por dia, salvo exceções.');
+  if (jornada + extra > 360 && intervalo < 60) avisos.push('Acima de 6h, o intervalo padrão é de no mínimo 1h; menos que isso depende de acordo coletivo.');
+  $('aviso').textContent = avisos.join(' ');
+}
+
+document.querySelector('main').addEventListener('input', calcular);
+calcular();
+</script>
+</body>
+</html>
