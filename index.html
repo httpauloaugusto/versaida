@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://httpauloaugusto.github.io/versaida/">
 <meta property="og:image" content="https://httpauloaugusto.github.io/versaida/capa.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Hora de sair", "url": "https://httpauloaugusto.github.io/versaida/", "description": "Calcule grátis que horas sair do trabalho: informe entrada, almoço e hora extra. Já com a jornada de 8h24 das 42h semanais na escala 5x2.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "dateModified": "2026-12-28", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Paulo Augusto", "url": "https://httpauloaugusto.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que horas saio se entrar às 8h?", "acceptedAnswer": {"@type": "Answer", "text": "Com jornada de 8h24 e 1h de almoço, a saída é às 17:24. Com 8h de jornada, às 17:00."}}, {"@type": "Question", "name": "Como calcular o horário de saída?", "acceptedAnswer": {"@type": "Answer", "text": "Some ao horário de entrada a jornada do dia, o intervalo e as horas extras. Exemplo: 08:00 + 8h24 + 1h = 17:24."}}, {"@type": "Question", "name": "Por que a jornada é de 8h24?", "acceptedAnswer": {"@type": "Answer", "text": "São as 42 horas semanais divididas em 5 dias. Na transição, até 15/12/2027, os 24 minutos acima de 8h não contam como hora extra quando não há acordo coletivo."}}, {"@type": "Question", "name": "Quando a jornada passou para 42 horas?", "acceptedAnswer": {"@type": "Answer", "text": "Em 16 de dezembro de 2026, pela Emenda Constitucional 141. A partir de dezembro de 2027, o limite cai para 40 horas."}}, {"@type": "Question", "name": "Quantas horas extras posso fazer por dia?", "acceptedAnswer": {"@type": "Answer", "text": "A regra geral da CLT é de até 2 horas por dia, salvo exceções."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Hora de sair", "url": "https://httpauloaugusto.github.io/versaida/", "description": "Calcule grátis que horas sair do trabalho: informe entrada, almoço e hora extra. Já com a jornada de 8h24 das 42h semanais na escala 5x2.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "dateModified": "2026-12-28", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Paulo Augusto", "url": "https://httpauloaugusto.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que horas saio se entrar às 8h?", "acceptedAnswer": {"@type": "Answer", "text": "Com jornada de 8h24 e 1h de almoço, a saída é às 17:24. Com 8h de jornada, às 17:00."}}, {"@type": "Question", "name": "Como calcular o horário de saída?", "acceptedAnswer": {"@type": "Answer", "text": "Some ao horário de entrada a jornada do dia, o intervalo e as horas extras. Exemplo: 08:00 + 8h24 + 1h = 17:24."}}, {"@type": "Question", "name": "Por que a jornada é de 8h24?", "acceptedAnswer": {"@type": "Answer", "text": "São as 42 horas semanais divididas em 5 dias. Na transição, até 15/12/2027, os 24 minutos acima de 8h não contam como hora extra quando não há acordo coletivo."}}, {"@type": "Question", "name": "Quando a jornada passou para 42 horas?", "acceptedAnswer": {"@type": "Answer", "text": "Em 16 de dezembro de 2026, pela Emenda Constitucional 141. A partir de dezembro de 2027, o limite cai para 40 horas."}}, {"@type": "Question", "name": "Quantas horas extras posso fazer por dia?", "acceptedAnswer": {"@type": "Answer", "text": "A regra geral da CLT é de até 2 horas por dia, salvo exceções. Para não passar de 10h de trabalho no dia, quem cumpre 8h24 deve considerar até 1h36."}}]}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--fundo:#dfe6ea;--cartao:#fbfcfc;--tinta:#14283a;--linha:#b7c5ce;--carimbo:#b3261e}
@@ -39,6 +39,9 @@ article{width:100%;max-width:400px;margin-top:48px}h2{font:700 26px/1.1 "Barlow 
 .saida::before{content:"🚗";position:absolute;top:-20px;left:0;font-size:26px;line-height:1;transform:scaleX(-1);opacity:0;animation:rodar 9s linear 1s infinite}
 @keyframes rodar{0%{left:0;opacity:0}8%{opacity:1}57%{opacity:1}65%,100%{left:calc(100% - 30px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.saida::before{animation:none;opacity:1}}
+#semaforo{margin:12px 0 0;padding:10px;border-radius:4px;border:2px solid;font-weight:600}
+.verde{border-color:#2e8b57}.amarelo{border-color:#d99a00}.vermelho{border-color:var(--carimbo)}
+#ajustar{margin-top:20px;padding:10px 16px;font:600 16px Barlow,system-ui,sans-serif;color:var(--cartao);background:var(--tinta);border:0;border-radius:4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -74,6 +77,8 @@ article{width:100%;max-width:400px;margin-top:48px}h2{font:700 26px/1.1 "Barlow 
     <p>Seu horário de saída</p>
     <output id="resultado">--:--</output>
     <p id="detalhe">Informe o horário de entrada.</p>
+    <p id="semaforo" hidden></p>
+    <button type="button" id="ajustar" hidden></button>
     <p id="aviso"></p>
   </div>
 </main>
@@ -87,7 +92,7 @@ article{width:100%;max-width:400px;margin-top:48px}h2{font:700 26px/1.1 "Barlow 
 <h3>Como calcular o horário de saída?</h3><p>Some ao horário de entrada a jornada do dia, o intervalo e as horas extras. Exemplo: 08:00 + 8h24 + 1h = 17:24.</p>
 <h3>Por que a jornada é de 8h24?</h3><p>São as 42 horas semanais divididas em 5 dias. Na transição, até 15/12/2027, os 24 minutos acima de 8h não contam como hora extra quando não há acordo coletivo.</p>
 <h3>Quando a jornada passou para 42 horas?</h3><p>Em 16 de dezembro de 2026, pela Emenda Constitucional 141. A partir de dezembro de 2027, o limite cai para 40 horas.</p>
-<h3>Quantas horas extras posso fazer por dia?</h3><p>A regra geral da CLT é de até 2 horas por dia, salvo exceções.</p>
+<h3>Quantas horas extras posso fazer por dia?</h3><p>A regra geral da CLT é de até 2 horas por dia, salvo exceções. Para não passar de 10h de trabalho no dia, quem cumpre 8h24 deve considerar até 1h36.</p>
 <p>Fontes: <a href="https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/saiba-quando-comeca-valer-o-fim-da-escala-6-por-1">Agência Brasil</a> e <a href="https://www.otempo.com.br/politica/governo/2026/12/16/comeca-a-valer-escala-de-trabalho-5x2-que-substitui-a-6x1-veja-regras">O Tempo</a>. Convenções coletivas podem mudar as regras.</p>
 <p>Criado por <a href="https://httpauloaugusto.github.io/">Paulo Augusto</a>. Atualizado em <time datetime="2026-12-28">28/12/2026</time>.</p>
 </article>
@@ -99,6 +104,29 @@ const numero = id => Math.max(0, Math.floor(Number($(id).value) || 0));
 const campos = ['jornada', 'outra', 'intervalo'];
 
 try { campos.forEach(id => { const v = localStorage.getItem('saida-' + id); if (v !== null) $(id).value = v; }); } catch (e) {}
+
+const duracao = t => Math.floor(t / 60) + 'h' + String(t % 60).padStart(2, '0');
+let seguro = 120;
+
+function sinal(jornada, extra) {
+  seguro = Math.max(0, Math.min(120, 600 - jornada));
+  const s = $('semaforo');
+  s.hidden = !extra;
+  $('ajustar').hidden = extra <= seguro;
+  $('ajustar').textContent = 'Ajustar para ' + duracao(seguro);
+  if (!extra) return;
+  const [classe, texto] = extra > 120 ? ['vermelho', '🔴 Acima das 2h de extra previstas na CLT, salvo exceções.']
+    : extra > seguro ? ['amarelo', '🟡 Passou de 10h no dia: confira seu acordo com o RH.']
+    : ['verde', '🟢 Dentro do limite.'];
+  s.className = classe;
+  s.textContent = texto;
+}
+
+$('ajustar').addEventListener('click', () => {
+  $('extraH').value = Math.floor(seguro / 60);
+  $('extraM').value = seguro % 60;
+  calcular();
+});
 
 function calcular() {
   $('campoOutra').hidden = $('jornada').value !== 'outra';
@@ -113,6 +141,7 @@ function calcular() {
     $('resultado').textContent = '--:--';
     $('detalhe').textContent = !jornada ? 'Informe a sua jornada.' : 'Informe o horário de entrada.';
     $('aviso').textContent = '';
+    sinal(0, 0);
     return;
   }
 
@@ -127,7 +156,7 @@ function calcular() {
   $('detalhe').textContent = texto;
 
   const avisos = [];
-  if (extra > 120) avisos.push('A CLT limita a hora extra a 2h por dia, salvo exceções.');
+  sinal(jornada, extra);
   if (jornada + extra > 360 && intervalo < 60) avisos.push('Acima de 6h, o intervalo padrão é de no mínimo 1h; menos que isso depende de acordo coletivo.');
   $('aviso').textContent = avisos.join(' ');
 }
